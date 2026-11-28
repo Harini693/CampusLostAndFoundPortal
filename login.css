@@ -1,0 +1,211 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(circle at 50% 35%, #51101755, transparent 38%),
+        #090909;
+
+    color: #f5f5f5;
+
+    font-family: 'Poppins', sans-serif;
+}
+
+.back-home {
+    position: absolute;
+    top: 25px;
+    left: 30px;
+
+    color: #ccc;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.back-home:hover {
+    color: #ff303b;
+}
+
+.login-page {
+    min-height: 100vh;
+
+    display: grid;
+    place-items: center;
+
+    padding: 30px 15px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+
+    padding: 38px;
+
+    background: linear-gradient(145deg, #1b1b1b, #111);
+
+    border: 1px solid #343434;
+    border-radius: 13px;
+
+    box-shadow:
+        0 20px 70px #0009,
+        0 0 35px #ff303b15;
+}
+
+.login-logo {
+    width: 52px;
+    height: 52px;
+
+    display: grid;
+    place-items: center;
+
+    background: #ff303b;
+    color: white;
+
+    font-size: 21px;
+    font-weight: 800;
+
+    border-radius: 9px;
+    margin-bottom: 23px;
+
+    box-shadow: 0 0 25px #ff303b44;
+}
+
+.eyebrow {
+    color: #ff515b;
+    letter-spacing: 2px;
+    font-size: 9px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.login-card h1 {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.login-card h1 span {
+    color: #ff303b;
+}
+
+.login-description {
+    color: #999;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.login-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.login-card label {
+    font-size: 11px;
+    color: #ddd;
+    margin-top: 7px;
+}
+
+.login-card input {
+    padding: 12px;
+
+    background: #242424;
+    color: white;
+
+    border: 1px solid #414141;
+    border-radius: 6px;
+
+    outline: none;
+
+    font-family: inherit;
+    font-size: 11px;
+}
+
+.login-card input:focus {
+    border-color: #ff303b;
+}
+
+.login-submit {
+    padding: 12px;
+    margin-top: 10px;
+
+    background: #ff303b;
+    border: 1px solid #ff303b;
+    border-radius: 6px;
+
+    color: white;
+
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 12px;
+
+    cursor: pointer;
+    transition: .2s;
+}
+
+.login-submit:hover {
+    background: #c91827;
+    transform: translateY(-2px);
+}
+
+#loginError {
+    color: #ff626b;
+    font-size: 10px;
+    min-height: 14px;
+}
+
+.demo-details {
+    margin-top: 23px;
+    padding: 14px;
+
+    border: 1px solid #3c292b;
+    background: #281417;
+    border-radius: 7px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.demo-details p {
+    color: #ff626b;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.demo-details span {
+    font-size: 11px;
+    color: #ccc;
+}
+
+.home-link {
+    display: block;
+    text-align: center;
+
+    color: #999;
+    font-size: 10px;
+
+    margin-top: 20px;
+}
+
+.home-link:hover {
+    color: #ff303b;
+}
+
+@media (max-width: 480px) {
+
+    .login-card {
+        padding: 27px 22px;
+    }
+
+    .back-home {
+        top: 15px;
+        left: 15px;
+    }
+}

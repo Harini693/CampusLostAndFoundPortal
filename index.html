@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusFind | Lost & Found Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="#home" class="logo"><span>CF</span> CampusFind</a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#lost">Lost Items</a>
+        <a href="#found">Found Items</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="user-area">
+        <a href="login.html" class="login-btn" id="loginLink">Login</a>
+        <span id="welcomeUser" hidden></span>
+        <button class="logout-btn" id="logoutBtn" hidden>Logout</button>
+    </div>
+</header>
+
+<main>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+            <p class="eyebrow">YOUR CAMPUS. YOUR COMMUNITY.</p>
+
+            <h1>
+                Lost Something?<br>
+                <span>Find It Here.</span>
+            </h1>
+
+            <p class="hero-description">
+                A smarter way to report, discover and recover lost belongings
+                inside your campus.
+            </p>
+
+            <div class="hero-buttons">
+                <button class="primary-btn" onclick="openReport('Lost')">
+                    Report Lost Item
+                </button>
+
+                <a href="#found" class="secondary-btn">
+                    Explore Found Items
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-art">
+            <img
+                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85"
+                alt="Laptop on a desk"
+                class="hero-image">
+        </div>
+
+    </section>
+
+    <!-- SEARCH SECTION -->
+    <section class="search-section">
+
+        <p class="eyebrow">QUICK SEARCH</p>
+        <h2>Find Your <span>Belongings</span></h2>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search item name, location or keyword...">
+
+            <select id="categorySelect">
+                <option value="all">All Categories</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Books">Books</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Bags">Bags</option>
+                <option value="Others">Others</option>
+            </select>
+
+            <button class="primary-btn" id="searchButton">Search</button>
+        </div>
+
+        <p id="searchMessage"></p>
+
+    </section>
+
+    <!-- LOST ITEMS -->
+    <section class="items-section" id="lost">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">MISSING BELONGINGS</p>
+                <h2>Recently <span>Lost</span></h2>
+            </div>
+
+            <button class="outline-btn" onclick="openReport('Lost')">
+                + Report Lost
+            </button>
+        </div>
+
+        <div class="items-grid" id="lostGrid">
+
+            <article class="item-card" data-category="Electronics">
+                <div class="item-art">
+                    <img
+                        src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85"
+                        alt="Wireless headphones">
+                </div>
+                <div class="item-details">
+                    <span class="status lost-status">LOST</span>
+                    <h3>Wireless Headphones</h3>
+                    <p>Electronics · Near Library</p>
+                    <button class="view-btn" onclick="viewDetails(this)">View Details</button>
+                </div>
+            </article>
+
+            <article class="item-card" data-category="Books">
+                <div class="item-art">
+                    <img
+                        src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=700&q=85"
+                        alt="Engineering Mathematics book">
+                </div>
+                <div class="item-details">
+                    <span class="status lost-status">LOST</span>
+                    <h3>Engineering Maths M1</h3>
+                    <p>Books · Block A</p>
+                    <button class="view-btn" onclick="viewDetails(this)">View Details</button>
+                </div>
+            </article>
+
+            <article class="item-card" data-category="Accessories">
+                <div class="item-art">
+                    <img
+                        src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=85"
+                        alt="Wrist watch">
+                </div>
+                <div class="item-details">
+                    <span class="status lost-status">LOST</span>
+                    <h3>Wrist Watch</h3>
+                    <p>Accessories · Canteen</p>
+                    <button class="view-btn" onclick="viewDetails(this)">View Details</button>
+                </div>
+            </article>
+
+            <article class="item-card" data-category="Accessories">
+                <div class="item-art">
+                    <img
+                        src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=85"
+                        alt="Gold ring">
+                </div>
+                <div class="item-details">
+                    <span class="status lost-status">LOST</span>
+                    <h3>Gold Ring</h3>
+                    <p>Accessories · Auditorium</p>
+                    <button class="view-btn" onclick="viewDetails(this)">View Details</button>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- FOUND ITEMS -->
+    <section class="items-section found-section" id="found">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">RECOVERED BELONGINGS</p>
+                <h2>Recently <span>Found</span></h2>
+            </div>
+
+            <button class="outline-btn" onclick="openReport('Found')">
+                + Report Found
+            </button>
+        </div>
+
+        <div class="items-grid" id="foundGrid">
+
+            <article class="item-card" data-category="Books">
+                <div class="item-art">
+                    <img
+                        src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=700&q=85"
+                        alt="Notebook">
+                </div>
+                <div class="item-details">
+                    <span class="status found-status">FOUND</span>
+                    <h3>Notebook</h3>
+                    <p>Books · Computer Lab</p>
+                    <button class="view-btn" onclick="viewDetails(this)">View Details</button>
+                </div>
+            </article>
+
+            <article class="item-card" data-category="Bags">
+                <div class="item-art">
+                    <img
+                        src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=85"
+                        alt="College backpack">
+                </div>
+                <div class="item-details">
+                    <span class="status found-status">FOUND</span>
+                    <h3>College Backpack</h3>
+                    <p>Bags · Parking Area</p>
+                    <button class="view-btn" onclick="viewDetails(this)">View Details</button>
+                </div>
+            </article>
+
+            <article class="item-card" data-category="Accessories">
+                <div class="item-art">
+                    <img
+                        src="https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=700&q=85"
+                        alt="Girl's wallet">
+                </div>
+                <div class="item-details">
+                    <span class="status found-status">FOUND</span>
+                    <h3>Girl's Wallet</h3>
+                    <p>Accessories · Seminar Hall</p>
+                    <button class="view-btn" onclick="viewDetails(this)">View Details</button>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="report-section" id="about">
+
+        <div>
+            <p class="eyebrow">CAMPUS COMMUNITY</p>
+
+            <h2>
+                Lost Today.<br>
+                <span>Found Tomorrow.</span>
+            </h2>
+
+            <p>
+                CampusFind connects students who have lost their belongings
+                with those who have found them.
+            </p>
+        </div>
+
+        <button class="primary-btn" onclick="openReport('Found')">
+            Report a Found Item
+        </button>
+
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+
+        <p class="eyebrow">GET IN TOUCH</p>
+        <h2>Need <span>Help?</span></h2>
+
+        <p>
+            Contact your campus administration for assistance with
+            lost and found items.
+        </p>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <a href="#home" class="logo"><span>CF</span> CampusFind</a>
+    <p>© 2026 CampusFind. Campus Lost & Found Portal.</p>
+</footer>
+
+<!-- REPORT MODAL -->
+<div class="modal" id="reportModal">
+
+    <div class="modal-content">
+
+        <button class="close-btn" onclick="closeModal('reportModal')">×</button>
+
+        <p class="eyebrow">CAMPUSFIND</p>
+        <h2 id="reportTitle">Report Item</h2>
+
+        <form id="reportForm">
+
+            <label for="reportType">Report Type</label>
+            <select id="reportType" required>
+                <option value="Lost">Lost Item</option>
+                <option value="Found">Found Item</option>
+            </select>
+
+            <label for="itemName">Item Name</label>
+            <input type="text" id="itemName" placeholder="Enter item name" required>
+
+            <label for="itemCategory">Category</label>
+            <select id="itemCategory" required>
+                <option value="">Select Category</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Books">Books</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Bags">Bags</option>
+                <option value="Others">Others</option>
+            </select>
+
+            <label for="itemLocation">Location</label>
+            <input type="text" id="itemLocation" placeholder="Enter location" required>
+
+            <label for="itemDate">Date</label>
+            <input type="date" id="itemDate" required>
+
+            <label for="itemPhoto">Upload Item Photo</label>
+            <input type="file" id="itemPhoto" accept="image/*">
+
+            <div id="photoPreview"></div>
+
+            <button type="submit" class="primary-btn full-btn">
+                Submit Report
+            </button>
+
+            <p id="formMessage"></p>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- DETAILS MODAL -->
+<div class="modal" id="detailsModal">
+
+    <div class="modal-content details-content">
+
+        <button class="close-btn" onclick="closeModal('detailsModal')">×</button>
+
+        <div id="detailsBody"></div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

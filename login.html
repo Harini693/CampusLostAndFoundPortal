@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | CampusFind</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+<a href="index.html" class="back-home">← Back to Home</a>
+
+<main class="login-page">
+
+    <div class="login-card">
+
+        <div class="login-logo">CF</div>
+
+        <p class="eyebrow">CAMPUS LOST & FOUND PORTAL</p>
+
+        <h1>Welcome <span>Back!</span></h1>
+
+        <p class="login-description">
+            Login to your CampusFind account.
+        </p>
+
+        <form id="loginForm">
+
+            <label for="username">Username</label>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter your username"
+                autocomplete="username"
+                required>
+
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required>
+
+            <p id="loginError"></p>
+
+            <button type="submit" class="login-submit">
+                Login
+            </button>
+
+        </form>
+
+        <div class="demo-details">
+            <p>Demo Login</p>
+            <span>Username: student</span>
+            <span>Password: campus123</span>
+        </div>
+
+        <a href="index.html" class="home-link">
+            Return to Homepage
+        </a>
+
+    </div>
+
+</main>
+
+<script src="login.js"></script>
+
+</body>
+</html>
